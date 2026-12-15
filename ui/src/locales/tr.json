@@ -918,6 +918,8 @@
   "profileEditor.material": "Malzeme",
   "profileEditor.mirrorH": "Yatay aynala",
   "profileEditor.mirrorV": "Dikey aynala",
+  "profileEditor.rotateCcw": "Saat yönünün tersine 90° döndür",
+  "profileEditor.rotateCw": "Saat yönünde 90° döndür",
   "profileEditor.name": "Ad",
   "profileEditor.namePlaceholder": "Profil adı…",
   "profileEditor.nameRequired": "Bir profil adı girin.",

@@ -255,6 +255,34 @@ function createProfileEditorStore() {
       });
     },
 
+    /**
+     * Turn the section a quarter turn on the drawing: `1` clockwise, `-1`
+     * anticlockwise (the canvas draws y downwards). A section from another CAD
+     * program (Onshape, a supplier DXF) often comes in lying on its side; the
+     * turned section is moved back to the origin. The sightline taken from the
+     * old width no longer holds, so it falls back to the measured width.
+     */
+    rotate90(direction = 1) {
+      const s = get({ subscribe });
+      if (s.vertices.length < 3) return false;
+      pushUndo();
+      update((s) => {
+        const { minX, minY, maxX, maxY } = boundsOf(s.vertices);
+        const r = (value) => Math.round(value * 100) / 100 + 0;
+        const turn = direction > 0
+          ? (x, y) => [r(maxY - y), r(x - minX)]
+          : (x, y) => [r(y - minY), r(maxX - x)];
+        const vertices = s.vertices.map((v) => {
+          const [x, y] = turn(v.x, v.y);
+          return { ...v, x, y };
+        });
+        const innerWalls = (s.innerWalls || []).map((poly) => poly.map(([x, y]) => turn(x, y)));
+        const { sightline: _old, ...profile } = byHand(s.profile) || {};
+        return { ...s, vertices, innerWalls, profile, selectedVertex: -1, isDirty: true };
+      });
+      return true;
+    },
+
     scaleToSize(newWidth, newHeight) {
       const s = get({ subscribe });
       if (s.vertices.length === 0) return;
