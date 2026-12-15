@@ -969,6 +969,8 @@
   "profileEditor.material": "Material",
   "profileEditor.mirrorH": "Horizontal spiegeln",
   "profileEditor.mirrorV": "Vertikal spiegeln",
+  "profileEditor.rotateCcw": "90° gegen den Uhrzeigersinn drehen",
+  "profileEditor.rotateCw": "90° im Uhrzeigersinn drehen",
   "profileEditor.name": "Name",
   "profileEditor.namePlaceholder": "Profilname...",
   "profileEditor.nameRequired": "Geben Sie einen Profilnamen ein.",

@@ -578,6 +578,8 @@
   "profileEditor.toolDelete": "Punt verwijderen",
   "profileEditor.mirrorH": "Spiegel horizontaal",
   "profileEditor.mirrorV": "Spiegel verticaal",
+  "profileEditor.rotateCcw": "90° linksom draaien",
+  "profileEditor.rotateCw": "90° rechtsom draaien",
   "profileEditor.snapGrid": "Snap aan raster",
   "profileEditor.undo": "Ongedaan maken",
   "profileEditor.redo": "Opnieuw",

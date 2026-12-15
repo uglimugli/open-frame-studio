@@ -969,6 +969,8 @@
   "profileEditor.material": "Material",
   "profileEditor.mirrorH": "Mirror horizontally",
   "profileEditor.mirrorV": "Mirror vertically",
+  "profileEditor.rotateCcw": "Rotate 90° counterclockwise",
+  "profileEditor.rotateCw": "Rotate 90° clockwise",
   "profileEditor.name": "Name",
   "profileEditor.namePlaceholder": "Profile name...",
   "profileEditor.nameRequired": "Enter a profile name.",
