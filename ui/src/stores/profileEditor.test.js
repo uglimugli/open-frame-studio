@@ -15,8 +15,9 @@ const xy = () => get(profileEditor).vertices.map((v) => [v.x, v.y]);
 test("a quarter turn clockwise swaps width and depth and keeps the section at the origin", () => {
   profileEditor.loadProfile(lying);
   assert.equal(profileEditor.rotate90(1), true);
-  assert.deepEqual(xy(), [[100, 0], [100, 60], [80, 60], [80, 20], [0, 20], [0, 0]]);
-  assert.deepEqual(get(profileEditor).innerWalls, [[[95, 5], [95, 10], [90, 10]]]);
+  // the editor draws y upwards, so clockwise on screen turns +x towards -y
+  assert.deepEqual(xy(), [[0, 60], [0, 0], [20, 0], [20, 40], [100, 40], [100, 60]]);
+  assert.deepEqual(get(profileEditor).innerWalls, [[[5, 55], [5, 50], [10, 50]]]);
   const data = profileEditor.getExportData();
   assert.equal(data.width, 100);
   assert.equal(data.depth, 60);

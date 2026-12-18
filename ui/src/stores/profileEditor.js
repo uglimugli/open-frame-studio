@@ -257,7 +257,7 @@ function createProfileEditorStore() {
 
     /**
      * Turn the section a quarter turn on the drawing: `1` clockwise, `-1`
-     * anticlockwise (the canvas draws y downwards). A section from another CAD
+     * anticlockwise (the canvas draws y upwards, room side on top). A section from another CAD
      * program (Onshape, a supplier DXF) often comes in lying on its side; the
      * turned section is moved back to the origin. The sightline taken from the
      * old width no longer holds, so it falls back to the measured width.
@@ -270,8 +270,8 @@ function createProfileEditorStore() {
         const { minX, minY, maxX, maxY } = boundsOf(s.vertices);
         const r = (value) => Math.round(value * 100) / 100 + 0;
         const turn = direction > 0
-          ? (x, y) => [r(maxY - y), r(x - minX)]
-          : (x, y) => [r(y - minY), r(maxX - x)];
+          ? (x, y) => [r(y - minY), r(maxX - x)]
+          : (x, y) => [r(maxY - y), r(x - minX)];
         const vertices = s.vertices.map((v) => {
           const [x, y] = turn(v.x, v.y);
           return { ...v, x, y };
